@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task List App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <section class="task-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <h1 id="app-title">Task List</h1>
+        <p class="app-subtitle">Keep track of your daily tasks</p>
+      </header>
+
+      <!-- Feedback message area for add, delete, and validation alerts -->
+      <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+
+      <!-- Task input form -->
+      <form id="task-form" class="task-form" novalidate>
+        <label for="task-input" class="sr-only">New task</label>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Enter a new task..."
+          autocomplete="off"
+        />
+        <button type="submit" id="add-btn" class="add-btn">Add Task</button>
+      </form>
+
+      <!-- Summary row -->
+      <div class="task-summary">
+        <span id="task-count">0 tasks</span>
+      </div>
+
+      <!-- Task list -->
+      <ul id="task-list" class="task-list"></ul>
+
+      <!-- Shown when there are no saved tasks -->
+      <p id="empty-state" class="empty-state">No tasks yet. Add one above to get started!</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
